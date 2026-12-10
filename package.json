@@ -1,0 +1,42 @@
+{
+  "name": "us-car-otd-tax-rules-2026",
+  "version": "2026.1.0",
+  "description": "Machine-readable 2026 US 50-state (+ DC) car sales tax, dealer doc fee cap, and trade-in tax credit rules (JSON/CSV) with a zero-dependency OTD & reverse budget solver.",
+  "type": "module",
+  "main": "./src/otd.mjs",
+  "exports": {
+    ".": "./src/otd.mjs",
+    "./data/json": "./data/us-car-tax-rules-2026.json",
+    "./data/csv": "./data/us-car-tax-rules-2026.csv"
+  },
+  "files": [
+    "data/",
+    "src/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "car-buying",
+    "sales-tax",
+    "automotive",
+    "otd-calculator",
+    "dealer-doc-fee",
+    "trade-in-tax-credit",
+    "open-data",
+    "personal-finance",
+    "dataset"
+  ],
+  "homepage": "https://cardealsheet.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thinkofuture/us-car-otd-tax-rules-2026.git"
+  },
+  "author": "BangHua Yang",
+  "license": "MIT"
+}
