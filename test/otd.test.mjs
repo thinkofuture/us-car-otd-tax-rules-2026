@@ -109,8 +109,8 @@ test('3. South Carolina (SC): 5% Infrastructure Maintenance Fee capped at $500 m
   assert.equal(belowCap.tradeInTaxSavings, 150);
 });
 
-test('4. Georgia (GA): 7.0% one-time TAVT (doc fee & rebate taxable, trade-in deducted, no local tax)', () => {
-  const res = calculateOtdPrice({
+test('4. Georgia (GA): 7.0% one-time TAVT (doc fee taxed, OEM rebate reduces TAVT on NEW retail sales only per Form MV-7D)', () => {
+  const resNew = calculateOtdPrice({
     stateCode: 'GA',
     vehicleCondition: 'new',
     sellingPrice: 30000,
@@ -121,17 +121,34 @@ test('4. Georgia (GA): 7.0% one-time TAVT (doc fee & rebate taxable, trade-in de
     titleAndRegistrationFee: 40,
   });
 
-  assert.equal(res.effectiveLocalPct, 0);
-  assert.equal(res.taxableBase, 25699);
-  assert.equal(res.stateTax, 1798.93);
-  assert.equal(res.localTax, 0);
-  assert.equal(res.totalTax, 1798.93);
-  assert.equal(res.grossOtd, 31537.93);
-  assert.equal(res.netOtd, 26537.93);
-  assert.equal(res.tradeInTaxSavings, 350);
+  assert.equal(resNew.effectiveLocalPct, 0);
+  // New vehicle: 30000 + 699 - 1000 - 5000 = 24699
+  assert.equal(resNew.taxableBase, 24699);
+  assert.equal(resNew.stateTax, 1728.93);
+  assert.equal(resNew.localTax, 0);
+  assert.equal(resNew.totalTax, 1728.93);
+  assert.equal(resNew.grossOtd, 31467.93);
+  assert.equal(resNew.netOtd, 26467.93);
+  assert.equal(resNew.tradeInTaxSavings, 350);
+
+  // Used vehicle: Form MV-7D disallows manufacturer rebate deduction on used retail sales
+  const resUsed = calculateOtdPrice({
+    stateCode: 'GA',
+    vehicleCondition: 'used',
+    sellingPrice: 30000,
+    manufacturerRebate: 1000,
+    tradeInValue: 5000,
+    localTaxRatePct: 3.0,
+    dealerDocFee: 699,
+    titleAndRegistrationFee: 40,
+  });
+
+  assert.equal(resUsed.taxableBase, 25699);
+  assert.equal(resUsed.totalTax, 1798.93);
+  assert.equal(resUsed.netOtd, 26537.93);
 });
 
-test('5. Florida (FL): 6% state tax + county surtax capped on first $5,000 + negative equity', () => {
+test('5. Florida (FL): 6% state tax + county surtax capped on first $5,000, OEM rebate taxed + negative equity', () => {
   const res = calculateOtdPrice({
     stateCode: 'FL',
     vehicleCondition: 'new',
@@ -145,13 +162,14 @@ test('5. Florida (FL): 6% state tax + county surtax capped on first $5,000 + neg
   });
 
   assert.equal(res.tradeInTaxCreditApplied, 8000);
-  assert.equal(res.taxableBase, 23999);
-  assert.equal(res.stateTax, 1439.94);
+  // FL taxes manufacturer rebates (FLHSMV TL-08 / Rule 12A-1.018): 32000 + 999 - 8000 = 24999
+  assert.equal(res.taxableBase, 24999);
+  assert.equal(res.stateTax, 1499.94);
   assert.equal(res.localTax, 50); // 1% of $5,000 cap
-  assert.equal(res.totalTax, 1489.94);
-  assert.equal(res.grossOtd, 33938.94);
+  assert.equal(res.totalTax, 1549.94);
+  assert.equal(res.grossOtd, 33998.94);
   assert.equal(res.netTradeEquity, -2000);
-  assert.equal(res.netOtd, 35938.94);
+  assert.equal(res.netOtd, 35998.94);
   assert.equal(res.tradeInTaxSavings, 480);
 });
 

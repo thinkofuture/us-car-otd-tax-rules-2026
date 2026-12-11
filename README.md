@@ -14,15 +14,15 @@ A flat `price × sales_tax_rate` formula fails in nearly half the United States.
 
 | State | Special Tax / Fee Rule (2026) | Trade-In Tax Credit | Statutory Doc Fee Cap |
 | :--- | :--- | :--- | :--- |
-| **Georgia (`GA`)** | **7.0% one-time TAVT** (Title Ad Valorem Tax; no local tax; replaces sales & annual ad valorem tax; doc fee & rebates taxable) | Full | Uncapped (`O.C.G.A. § 48-5C-1`) |
+| **Georgia (`GA`)** | **7.0% one-time TAVT** (Title Ad Valorem Tax; no local tax; replaces sales & annual ad valorem tax; doc fee taxable; OEM rebates reduce TAVT on new retail sales only per Form MV-7D) | Full | Uncapped (`O.C.G.A. § 48-5C-1`) |
 | **North Carolina (`NC`)** | **3.0% flat Highway Use Tax (HUT)** (no local auto tax; doc fee & rebates taxable) | Full | Uncapped (`N.C.G.S. § 20-101.1`) |
 | **South Carolina (`SC`)** | **5.0% Infrastructure Maintenance Fee capped at $500 max** (no local tax; above $10,000 net price, trade-in saves $0 extra tax) | Full (bounded by $500 tax cap) | Uncapped (`S.C. Code § 37-2-307`) |
-| **Florida (`FL`)** | **6.0% state tax + county discretionary surtax on first $5,000 only** (e.g., 1% county surtax = `$50` max; rebates reduce tax; doc fee taxable) | Full | Uncapped (`Fla. Stat. § 501.976`) |
+| **Florida (`FL`)** | **6.0% state tax + county discretionary surtax on first $5,000 only** (e.g., 1% county surtax = `$50` max; manufacturer rebates & doc fee taxable) | Full | Uncapped (`Fla. Stat. § 501.976`) |
 | **Delaware (`DE`)** | **0% general sales tax, but 5.25% DMV Document Fee** (HB 164, effective Oct 2025; doc fee exempt; rebates reduce base) | Full | Uncapped (`30 Del. C. § 3002`) |
 | **Oregon (`OR`)** | **0.5% Vehicle Privilege Tax on NEW vehicles only** (`0%` on used vehicles; rebates reduce base; doc fee exempt) | None (`$0`) | `$250` electronic / `$200` paper (`ORS 822.043`) |
 | **California (`CA`)** | **7.25% state + local district tax**; manufacturer rebates & doc fee taxed | **None (`$0`)** | **`$85` hard cap** (`Cal. Veh. Code § 4456.5`) |
 | **Michigan (`MI`)** | **6.0% flat state sales tax**; rebates & doc fee taxed | **Capped at `$12,000`** (2026) | **`$280` or 5%** (`MCL 492.118`) |
-| **Ohio (`OH`)** | **5.75% state + county tax**; rebates reduce base; doc fee exempt | **New cars only** (`$0` on used) | **`$398` or 10%** (`ORC § 1317.07`) |
+| **Ohio (`OH`)** | **5.75% state + county tax**; rebates reduce base; statutory doc fee exempt (`R.C. 5739.02(B)(59)`) | **New cars only** (`$0` on used) | **`$398` or 10%** (`ORC §§ 4517.261 & 1317.07`) |
 | **Texas (`TX`)** | **6.25% flat Motor Vehicle Tax** (ignores local sales tax; rebates reduce base; doc fee exempt) | Full | **`$225` OCCC safe harbor** (`Tex. Fin. Code § 348.006`) |
 
 ---
@@ -69,11 +69,11 @@ const flQuote = calculateOtdPrice({
 });
 
 console.log({
-  taxableBase: flQuote.taxableBase,         // 23999
-  stateTax: flQuote.stateTax,               // 1439.94
+  taxableBase: flQuote.taxableBase,         // 24999 (FL taxes OEM rebates)
+  stateTax: flQuote.stateTax,               // 1499.94
   localTax: flQuote.localTax,               // 50 (1% capped on first $5,000)
-  totalTax: flQuote.totalTax,               // 1489.94
-  netOtd: flQuote.netOtd,                   // 35938.94
+  totalTax: flQuote.totalTax,               // 1549.94
+  netOtd: flQuote.netOtd,                   // 35998.94
   tradeInTaxSavings: flQuote.tradeInTaxSavings, // 480
 });
 

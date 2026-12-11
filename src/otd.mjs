@@ -131,6 +131,23 @@ export function getTradeInCredit(stateOrRule, vehicleCondition, tradeInValue) {
   return 0;
 }
 
+/**
+ * Determine whether a manufacturer cash rebate reduces the taxable base under a state's 2026 rules.
+ * Handles boolean flags and condition-dependent rules (e.g., GA Form MV-7D: new retail sales only).
+ *
+ * @param {string | object} stateOrRule - 2-letter state code or rule object.
+ * @param {'new' | 'used'} [vehicleCondition='new'] - Vehicle condition.
+ * @returns {boolean}
+ */
+export function doesRebateReduceTax(stateOrRule, vehicleCondition = 'new') {
+  const rule = resolveRule(stateOrRule);
+  const condition = normalizeCondition(vehicleCondition);
+  if (rule.rebateReducesTax === 'new_only') {
+    return condition === 'new';
+  }
+  return Boolean(rule.rebateReducesTax);
+}
+
 function computeTaxForBase(rule, condition, base, localPct) {
   const rs = rule.stateTaxRatePct / 100;
   const rl = (rule.allowsLocalTax ? localPct : 0) / 100;
@@ -202,18 +219,19 @@ export function calculateOtdPrice(input) {
   const localPct = rule.allowsLocalTax ? clampNonNegative(rawLocalPct) : 0;
 
   const tCredit = getTradeInCredit(rule, condition, T);
+  const rebateDeductible = doesRebateReduceTax(rule, condition);
 
   const calcBase = (price, tradeCredit, taxAddOns) => {
     if (rule.taxModel === 'new_only_privilege') {
       if (condition === 'used') return 0;
-      return Math.max(0, price + taxAddOns - (rule.rebateReducesTax ? R : 0));
+      return Math.max(0, price + taxAddOns - (rebateDeductible ? R : 0));
     }
     return Math.max(
       0,
       price +
         taxAddOns +
         (rule.docFeeTaxable ? D : 0) -
-        (rule.rebateReducesTax ? R : 0) -
+        (rebateDeductible ? R : 0) -
         tradeCredit,
     );
   };

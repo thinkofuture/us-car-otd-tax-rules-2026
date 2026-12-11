@@ -277,7 +277,7 @@
       "minTax": null,
       "tradeInTaxCredit": "full",
       "tradeInCreditCap": null,
-      "rebateReducesTax": true,
+      "rebateReducesTax": false,
       "docFeeTaxable": true,
       "docFeeCapType": "uncapped",
       "docFeeCap": null,
@@ -288,7 +288,7 @@
       "estimatedTitleRegFee": 450,
       "officialSourceName": "Florida Department of Revenue",
       "officialSourceUrl": "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
-      "keyQuirkSummary": "6.0% state tax + county surtax on first $5,000 only · Trade-in & rebate reduce tax · Doc fee uncapped & taxed.",
+      "keyQuirkSummary": "6.0% state tax + county surtax on first $5,000 only · Trade-in reduces tax · Manufacturer rebates taxed · Doc fee uncapped & taxed.",
       "lastVerifiedYear": 2026
     },
     {
@@ -305,7 +305,7 @@
       "minTax": null,
       "tradeInTaxCredit": "full",
       "tradeInCreditCap": null,
-      "rebateReducesTax": false,
+      "rebateReducesTax": "new_only",
       "docFeeTaxable": true,
       "docFeeCapType": "uncapped",
       "docFeeCap": null,
@@ -316,7 +316,7 @@
       "estimatedTitleRegFee": 40,
       "officialSourceName": "Georgia Department of Revenue",
       "officialSourceUrl": "https://dor.georgia.gov/motor-vehicles/vehicle-taxes-title-ad-valorem-tax-tavt-and-annual-ad-valorem-tax",
-      "keyQuirkSummary": "7.0% one-time TAVT replaces sales & annual ad valorem tax · Trade-in reduces TAVT · Doc fee uncapped & taxed.",
+      "keyQuirkSummary": "7.0% one-time TAVT replaces sales & annual ad valorem tax · Trade-in & new-car OEM rebates reduce TAVT · Doc fee uncapped & taxed.",
       "lastVerifiedYear": 2026
     },
     {
@@ -344,7 +344,7 @@
       "estimatedTitleRegFee": 325,
       "officialSourceName": "Hawaii Department of Taxation",
       "officialSourceUrl": "https://tax.hawaii.gov/geninfo/get/",
-      "keyQuirkSummary": "4.0% GET + 0.5% county surcharge (4.712% max pass-through) · $0 trade-in tax credit.",
+      "keyQuirkSummary": "4.0% GET + 0.5% county surcharge (4.712% max pass-through) · Modeled conservatively at $0 trade-in credit (dealer GET pass-through varies; verify buyer’s order).",
       "lastVerifiedYear": 2026
     },
     {
@@ -1011,7 +1011,7 @@
       "docFeeCap": 398,
       "docFeePaperCap": null,
       "docFeeCapPct": 10,
-      "docFeeAuthority": "Ohio Rev. Code § 1317.07 (2026 CPI)",
+      "docFeeAuthority": "Ohio Rev. Code §§ 4517.261 & 1317.07 (2026 CPI)",
       "typicalDocFee": 398,
       "estimatedTitleRegFee": 75,
       "officialSourceName": "Ohio Department of Taxation",
