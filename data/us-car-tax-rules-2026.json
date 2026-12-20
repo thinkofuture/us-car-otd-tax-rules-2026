@@ -3,7 +3,7 @@
   "lastVerifiedYear": 2026,
   "jurisdictionCount": 51,
   "source": "https://cardealsheet.com/",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0",
   "notes": [
     "Covers all 50 US states plus the District of Columbia (51 jurisdictions).",
     "Special tax models include FL county surtax capped on first $5,000, SC 5% IMF capped at $500, OR 0.5% new-only Vehicle Privilege Tax, GA 7.0% TAVT, NC 3.0% HUT, DE 5.25% DMV Document Fee (HB 164), and VA $75 minimum SUT.",

@@ -118,4 +118,4 @@ Data is compiled from official state Department of Revenue and DMV statutory sch
 
 ## License
 
-[MIT](./LICENSE) © 2026 BangHua Yang
+[MITNC-1.0](./LICENSE) © 2026 BangHua Yang
